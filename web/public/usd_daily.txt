@@ -1,8 +1,8 @@
 # Tickers - serie diaria del dolar observado
 # fuente: Banco Central de Chile, via mindicador.cl (2 anos); anos anteriores tomados de la serie ya publicada
-# generado: 2026-12-02
+# generado: 2026-12-05
 # inicio: 1984-01-02
-# fin: 2026-12-02
+# fin: 2026-12-07
 # unidad: centavos de peso (valor x 100); linea vacia = dia sin publicacion
 8754
 8762
@@ -15680,3 +15680,8 @@
 103362
 103497
 103193
+102461
+102610
+
+
+103590
