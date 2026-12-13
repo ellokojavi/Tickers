@@ -122,8 +122,10 @@ Node 22. `npm ci`, then `npm run dev` for a dev server or `npm run build` for
 `web/package.json` and is read into the app at build time.
 
 `deploy-web.yml` publishes to GitHub Pages on every push that touches `web/`,
-after the suite has passed. Because the bundled series live in `web/public/`,
-the daily data refresh redeploys the app by itself.
+after the suite has passed, and whenever the daily data refresh commits new
+series. That second path has to be explicit: a push made with the workflow's own
+`GITHUB_TOKEN` never triggers another workflow, so the refresh starts the deploy
+itself with a `workflow_dispatch` once its commit has landed.
 
 The data generators in `tools/` and the daily workflow are described in
 [Data](DATA.md#regenerating-the-bundled-series). **Icons:** every icon is

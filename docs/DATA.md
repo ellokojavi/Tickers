@@ -241,8 +241,11 @@ incremental run it names who answered for the recent years and says that the
 older ones were carried over from the published series. The same two commands run every morning in
 `.github/workflows/refresh-data.yml` at 12:00 UTC, after the Banco Central has
 published the day's value. The workflow validates the regenerated files with
-the test suite and commits them only when something changed. Because the files
-live in `web/public/`, that commit redeploys the app by itself.
+the test suite and commits them only when something changed, and then starts
+`deploy-web.yml` itself. It has to: a push made with the workflow's own
+`GITHUB_TOKEN` never triggers another workflow, so until December 2026 the
+repository's series stayed current while the published site kept serving the
+ones from its last code deploy, three months behind.
 
 ## What is stored on the device
 
