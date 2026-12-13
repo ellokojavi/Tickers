@@ -6,12 +6,20 @@
 // than no price, and the bundled series already answers when the network does
 // not.
 //
-// The page itself is the exception to caching first. Its <script> tag names a
+// The page itself is an exception to caching first. Its <script> tag names a
 // content-hashed bundle, so a cached page from an older deploy asks for a file
 // that no longer exists and renders nothing at all. The page therefore goes to
 // the network first and falls back to the cache only when there is no network,
 // which is the case the cache is actually for.
-const VERSION = "tickers-v4";
+//
+// The two series follow the same rule, for a different reason: they change
+// every day. Served cache-first, an installed app kept opening with whatever
+// copy it cached on its first visit (September 2026 for some phones) and only
+// refreshed it in the background, so the dollar it showed was as old as the
+// install. They are revalidated against the server on every load (a cheap 304
+// when nothing changed) and fall back to the cache only with no network.
+const VERSION = "tickers-v5";
+const SERIES = ["/uf_daily.txt", "/usd_daily.txt"];
 const SHELL = [
   "./",
   "./index.html",
@@ -41,6 +49,9 @@ const isPage = (request, url) =>
   url.pathname.endsWith("/") ||
   url.pathname.endsWith("/index.html");
 
+/** One of the bundled daily series, which must never be served stale. */
+const isSeries = (url) => SERIES.some((name) => url.pathname.endsWith(name));
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -61,6 +72,24 @@ self.addEventListener("fetch", (event) => {
           return fresh;
         })
         .catch(() => caches.match("./index.html").then((page) => page ?? Response.error())),
+    );
+    return;
+  }
+
+  if (isSeries(url)) {
+    event.respondWith(
+      // "no-cache" revalidates past the browser's HTTP cache, which would
+      // otherwise answer with its own copy for up to ten minutes.
+      fetch(request, { cache: "no-cache" })
+        .then((fresh) => {
+          if (fresh.ok) {
+            const copy = fresh.clone();
+            void caches.open(VERSION).then((c) => c.put(request, copy));
+            return fresh;
+          }
+          return caches.match(request).then((hit) => hit ?? fresh);
+        })
+        .catch(() => caches.match(request).then((hit) => hit ?? Response.error())),
     );
     return;
   }

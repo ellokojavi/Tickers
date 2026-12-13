@@ -71,7 +71,10 @@ price APIs go to the network first and are never cached: a stale price is
 worse than no price, and the bundled series already answers when the network
 does not. The page itself goes to the network first and falls back to the
 cache, because its script tag names a content-hashed bundle and a cached page
-from an older deploy would ask for a file that no longer exists.
+from an older deploy would ask for a file that no longer exists. The two
+series do the same, revalidating on every load and using the cached copy only
+offline: they change every day, and served cache-first an installed app kept
+showing the dollar from the day it was installed.
 
 **Routing through the hash.** Every screen has its own address — `#/uf`,
 `#/bitcoin`, the bare hash for the overview — in about forty lines and with no

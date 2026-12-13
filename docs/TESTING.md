@@ -324,6 +324,8 @@ before a release.
       every chart and date lookup works from the bundled series
 - [ ] The staleness warning appears, and no fabricated value is ever shown
 - [ ] Reconnecting and refreshing recovers cleanly
+- [ ] An app installed before a data refresh shows the new last date on its
+      next open, without reinstalling or clearing its storage
 - [ ] A deploy while a page is open does not leave it asking for a bundle that
       no longer exists
 
