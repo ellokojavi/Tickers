@@ -1,8 +1,8 @@
 # Tickers - serie diaria completa de la Unidad de Fomento
 # fuente: Banco Central de Chile / CMF, via mindicador.cl (2 anos); anos anteriores tomados de la serie ya publicada
-# generado: 2026-12-31
+# generado: 2027-01-01
 # inicio: 1977-08-01
-# fin: 2026-12-31
+# fin: 2027-01-09
 # unidad: centavos de peso (valor x 100); linea vacia = dia sin dato
 38910
 38951
@@ -18054,3 +18054,12 @@
 4166242
 4167046
 4167850
+4168655
+4169459
+4170264
+4171069
+4171874
+4172679
+4173484
+4174290
+4175095
